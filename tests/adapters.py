@@ -10,6 +10,7 @@ from model.linear_module import LinearModule
 from model.embedding import Embedding
 from model.rmsnorm import RMSNorm
 from model.swiglu import SwiGLU
+from model.rope import RotaryPositionalEmbedding as RoPE
 
 import numpy.typing as npt
 import torch
@@ -217,7 +218,10 @@ def run_rope(
     Returns:
         Float[Tensor, " ... sequence_length d_k"]: Tensor with RoPEd input.
     """
-    raise NotImplementedError
+    rope = RoPE(theta, d_k, max_seq_len)
+    output = rope.forward(in_query_or_key, token_positions)
+    return output
+
 
 
 def run_transformer_block(
