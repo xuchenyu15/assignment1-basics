@@ -11,7 +11,7 @@ from model.embedding import Embedding
 from model.rmsnorm import RMSNorm
 from model.swiglu import SwiGLU
 from model.rope import RotaryPositionalEmbedding as RoPE
-from model.softmax import Softmax
+from model.math_runner import MathRunner
 
 import numpy.typing as npt
 import torch
@@ -455,8 +455,7 @@ def run_softmax(in_features: Float[Tensor, " ..."], dim: int) -> Float[Tensor, "
         Float[Tensor, "..."]: Tensor of with the same shape as `in_features` with the output of
         softmax normalizing the specified `dim`.
     """
-    softmax = Softmax()
-    return softmax.softmax(in_features, dim)
+    return MathRunner.softmax(in_features, dim)
 
 
 def run_cross_entropy(
